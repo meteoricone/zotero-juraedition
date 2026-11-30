@@ -25,7 +25,7 @@
       <name>Eric Mann</name>
     </author>
     <!-- updated ist zwingend; timestamp in speziellem Format -->
-    <updated>2026-11-24T12:00:00+00:00</updated>
+    <updated>2026-11-28T12:00:00+00:00</updated>
   </info>
 
 
@@ -42,7 +42,8 @@
       <!-- alphabetische Sortierung bietet sich an :D -->
       <term name="article-locator" form="short">Art.</term>
       <term name="article-locator" form="long">Art.</term>
-      <term name="and others"/>
+      <term name="et-al">et al.</term>
+      <term name="and others"></term>
       <term name="collection-editor">
         <single>series editor</single>
         <multiple>series editors</multiple>
@@ -92,10 +93,31 @@
 
 
   <macro name="Autoren_Kurz">
-    <names variable="author" font-variant="small-caps">
-      <name form="short" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="1" et-al-use-first="1"/>
-      <et-al term="and others"/>
-    </names>
+
+          <choose>
+
+            <if match="any" variable="keyword">
+              <text variable="keyword" font-variant="small-caps"/>
+            </if>
+
+            <else-if match="any" variable="translator">
+              <names variable="translator" font-variant="small-caps">
+                <name form="short" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="99" et-al-use-first="99"/>
+                <et-al term="and others"/>
+              </names>
+            </else-if>
+
+            <else-if match="any" variable="author">
+              <names variable="author" font-variant="small-caps">
+                <name form="short" delimiter="/" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="99" et-al-use-first="99"/>
+                <et-al term="and others"/>
+              </names>
+            </else-if>
+            
+            <else>
+              <text value="##Autor"/>
+            </else>
+          </choose>
 
               <!-- disambiguation -->
           <choose>
@@ -111,9 +133,29 @@
   </macro>
 
   <macro name="Autoren_Lang">
-    <names variable="author" suffix="," font-style="italic">
-      <name/>
-    </names>
+
+            <choose>
+              <if match="any" variable="translator">
+                <names variable="translator" font-style="italic">
+                  <name/>
+                  <label prefix=" (" suffix="), "/>
+                </names>
+
+              </if>
+            </choose>
+
+            <choose>
+              <if match="any" variable="author">
+                <names variable="author" suffix="," font-style="italic">
+                  <name/>
+                </names>
+              </if>
+              <else>
+                <text value="##Autoren"/>
+              </else>
+            </choose>
+
+
   </macro>
 
   <macro name="End_Line_1">
@@ -211,15 +253,15 @@
 
             <else-if match="any" variable="translator">
               <names variable="translator" font-variant="small-caps">
-                <name form="short" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="2" et-al-use-first="1"/>
+                <name form="short" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="99" et-al-use-first="99"/>
                 <et-al term="and others"/>
               </names>
             </else-if>
 
             <else-if match="any" variable="editor collection-editor">
               <names variable="editor" font-variant="small-caps">
-                <name form="short" delimiter="/" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="99" et-al-use-first="99"/>
-                <et-al term="and others"/>
+                <name form="short" delimiter="/" delimiter-precedes-et-al="always" delimiter-precedes-last="never" et-al-min="3" et-al-use-first="3"/>
+                <et-al term="et-al"/>
                 <substitute>
                   <names variable="collection-editor"/>
                 </substitute>
@@ -244,9 +286,6 @@
             </if>
           </choose>
   </macro>
-
-
-
 
 
 
