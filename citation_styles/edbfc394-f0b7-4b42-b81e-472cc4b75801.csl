@@ -25,7 +25,7 @@
       <name>Eric Mann</name>
     </author>
     <!-- updated ist zwingend; timestamp in speziellem Format -->
-    <updated>2026-11-28T12:00:00+00:00</updated>
+    <updated>2026-12-02T12:00:00+00:00</updated>
   </info>
 
 
@@ -259,9 +259,9 @@
             </else-if>
 
             <else-if match="any" variable="editor collection-editor">
-              <names variable="editor" font-variant="small-caps">
-                <name form="short" delimiter="/" delimiter-precedes-et-al="always" delimiter-precedes-last="never" et-al-min="3" et-al-use-first="3"/>
-                <et-al term="et-al"/>
+              <names variable="editor">
+                <name form="short" delimiter="/" delimiter-precedes-et-al="never" delimiter-precedes-last="never" et-al-min="3" et-al-use-first="3" font-variant="small-caps"/>
+                <et-al term="et-al" font-variant="small-caps"/>
                 <substitute>
                   <names variable="collection-editor"/>
                 </substitute>
