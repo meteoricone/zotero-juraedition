@@ -565,13 +565,13 @@
           <!-- Kurzzitat wiederholen -->
           <text variable="title" form="short" display="block"/>
 
-          <!-- Rapporteur -->
-          <names variable="compiler" display="block">
+          <!-- Rapporteur oder Hrsg.-->
+          <names variable="compiler editor" display="block">
             <name font-style="italic"/>
             <label prefix=" (" suffix="), "/>
           </names>
           <choose>
-            <if match="none" variable="compiler">
+            <if match="none" variable="compiler editor">
               <text value="##Rapporteur(&quot;Compiler: ...&quot; im Extra-Feld)," display="block"/>
             </if>
           </choose>
