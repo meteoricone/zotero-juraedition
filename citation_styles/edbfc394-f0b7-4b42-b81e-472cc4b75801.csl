@@ -25,7 +25,7 @@
       <name>Eric Mann</name>
     </author>
     <!-- updated ist zwingend; timestamp in speziellem Format -->
-    <updated>2026-12-05T12:00:00+00:00</updated>
+    <updated>2026-12-08T12:00:00+00:00</updated>
   </info>
 
 
@@ -789,7 +789,7 @@
                   <name/>
                   <label prefix=" (" suffix="), "/>
                 </names>
-                <text macro="Hrsg_lang"/>
+                <text macro="Hrsg_Lang"/>
                 <text macro="GHrsg_Lang" prefix=" "/>
               </if>
               <else-if match="any" variable="editor">
@@ -824,7 +824,7 @@
           <group display="block">
             <choose>
               <if match="all" variable="submitted">
-                <date form="text" variable="issued" prefix="Digital legal commentary, issued " suffix=",    "/>
+                <date form="text" variable="issued" prefix="Digital legal commentary, issued " suffix=","/>
               </if>
             </choose>
           </group>
