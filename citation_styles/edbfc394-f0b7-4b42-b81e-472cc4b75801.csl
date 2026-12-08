@@ -303,7 +303,7 @@
       </else-if>
       <else-if match="all" type="entry-encyclopedia" variable="keyword">            <!-- Kommentar mit Sachtitel -->
         <text value="A"/>
-        <text variable="original-title"/>
+        <text variable="keyword"/>
       </else-if>
       <else-if match="all" type="entry-encyclopedia" variable="original-author">    <!-- Kommentar mit Begründer -->
         <text value="A"/>
@@ -315,6 +315,7 @@
       </else-if>
       <else-if match="all" type="book">                                             <!-- Monographie-->
         <text value="A"/>
+        <names variable="translator"/>
         <names variable="author"/>
       </else-if>
       <else-if match="all" type="article-journal">                                  <!-- Zeitschriftenaufsatz-->
@@ -1061,10 +1062,10 @@
 
 
       <!-- Sortier-Makro offenlegen -->
-      <!--text macro="Literaturverzeichnis_Reihenfolge" /-->
+      <!--text macro="Literaturverzeichnis_Reihenfolge"/-->
 
       <!-- Quellenanzahl zählen -->
-      <!-- text variable="citation-number" prefix=" [" suffix="]"/-->
+      <!--text variable="citation-number" prefix=" [" suffix="]"/-->
 
 
     </layout>
