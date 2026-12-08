@@ -25,7 +25,7 @@
       <name>Eric Mann</name>
     </author>
     <!-- updated ist zwingend; timestamp in speziellem Format -->
-    <updated>2026-12-08T12:00:00+00:00</updated>
+    <updated>2026-12-09T12:00:00+00:00</updated>
   </info>
 
 
@@ -306,15 +306,15 @@
       </else-if>
       <else-if match="all" type="entry-encyclopedia" variable="keyword">            <!-- Kommentar mit Sachtitel -->
         <text value="A"/>
-        <text variable="keyword"/>
+        <text macro="Kommentar_Kurznamen"/>
       </else-if>
       <else-if match="all" type="entry-encyclopedia" variable="original-author">    <!-- Kommentar mit Begründer -->
         <text value="A"/>
-        <names variable="original-author"/>
+        <text macro="Kommentar_Kurznamen"/>
       </else-if>
       <else-if match="all" type="entry-encyclopedia">                               <!-- Kommentar Sonstige-->
         <text value="A"/>
-        <names variable="editor"/>
+        <text macro="Kommentar_Kurznamen"/>
       </else-if>
       <else-if match="all" type="book">                                             <!-- Monographie-->
         <text value="A"/>
@@ -323,7 +323,8 @@
       </else-if>
       <else-if match="all" type="article-journal">                                  <!-- Zeitschriftenaufsatz-->
         <text value="A"/>
-        <names variable="author"/>
+        <text macro="Autoren_Kurz"/>
+        <text variable="license"/>
       </else-if>
       <else-if match="all" type="legal_case">                                       <!-- Gerichts- und Schiedsgerichtsentscheidungen -->
           <choose>
