@@ -285,6 +285,9 @@
               </choose>
             </if>
           </choose>
+
+          <text value="/" />
+
   </macro>
 
 
@@ -428,7 +431,7 @@
           <!-- damit die disambiguation (im Makro!) funktioniert, müssen der Bearbeiter etc. vom locator abhängig sein... :/ -->
           <choose>
             <if match="any" variable="locator">
-              <text value="/"/>
+              <!--text value="/"/-->
               <names variable="author" font-style="normal" delimiter="/">
                 <name form="short" font-style="italic" delimiter="/"/>
               </names>
@@ -778,7 +781,7 @@
           <!-- Kurzzitat wiederholen -->
           <group display="block">
             <text macro="Kommentar_Kurznamen"/>
-            <text value="/"/>
+            <!--text value="/"/-->
             <text value="Author" font-style="italic"/>
           </group>
 
