@@ -25,7 +25,7 @@
       <name>Eric Mann</name>
     </author>
     <!-- updated ist zwingend; timestamp in speziellem Format -->
-    <updated>2026-12-09T12:00:00+00:00</updated>
+    <updated>2026-12-09T12:00:01+00:00</updated>
   </info>
 
 
@@ -320,6 +320,11 @@
         <text value="A"/>
         <names variable="translator"/>
         <names variable="author"/>
+      </else-if>
+      <else-if match="all" type="chapter">                                          <!-- Sammelbandbeitrag-->
+        <text value="A"/>
+        <text macro="Autoren_Kurz"/>
+        <text variable="license"/>
       </else-if>
       <else-if match="all" type="article-journal">                                  <!-- Zeitschriftenaufsatz-->
         <text value="A"/>
